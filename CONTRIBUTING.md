@@ -1,6 +1,6 @@
-# Contributing to Scribly
+# Contributing to Scribbly
 
-Thank you for your interest in contributing to Scribly! We welcome contributions from developers at all skill levels. Whether you're fixing bugs, adding features, improving documentation, or suggesting ideas, your help makes Scribly better for everyone.
+Thank you for your interest in contributing to Scribbly! We welcome contributions from developers at all skill levels. Whether you're fixing bugs, adding features, improving documentation, or suggesting ideas, your help makes Scribbly better for everyone.
 
 ## Code of Conduct
 
@@ -29,7 +29,7 @@ You'll also need a GitHub account. If you're new to Git, check out [GitHub's Git
 
 ### Fork the Repository
 
-1. Navigate to [Scribly on GitHub](https://github.com/0xsushanta/scribly)
+1. Navigate to [Scribbly on GitHub](https://github.com/0xsushanta/scribly)
 2. Click the **Fork** button in the top-right corner
 3. This creates a copy of the repo under your GitHub account
 
@@ -371,7 +371,7 @@ Links, examples, or sketches.
 
 ### Ask Questions
 
-- **GitHub Discussions**: [Scribly Discussions](https://github.com/0xsushanta/scribly/discussions)
+- **GitHub Discussions**: [Scribbly Discussions](https://github.com/0xsushanta/scribly/discussions)
 - **Issues**: Open a question-labeled issue
 - **Reach out**: Contact maintainers directly if needed
 
@@ -431,10 +431,10 @@ If you discover a security vulnerability, **do not** open a public issue. Instea
 
 ## License
 
-By contributing to Scribly, you agree that your contributions will be licensed under the [MIT License](LICENSE).
+By contributing to Scribbly, you agree that your contributions will be licensed under the [MIT License](LICENSE).
 
 ## Thank You! 🎉
 
-Every contribution counts—whether it's code, documentation, bug reports, or feature ideas. Thank you for being part of the Scribly community.
+Every contribution counts—whether it's code, documentation, bug reports, or feature ideas. Thank you for being part of the Scribbly community.
 
 Have fun building! 🚀

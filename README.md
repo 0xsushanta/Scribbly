@@ -1,4 +1,4 @@
-# Scribly
+# Scribbly
 
 **Real-time collaborative whiteboard for teams that draw together.** Build, share, and sync drawings instantly with end-to-end persistence—no accounts required (optional auth built in).
 
@@ -8,7 +8,7 @@
 
 ## Overview
 
-Scribly is a full-stack collaborative drawing application demonstrating modern web architecture patterns. Multiple users join a shared canvas room, draw in real-time with sub-100ms latency, see each other's cursors, exchange messages, and have all activity persisted to PostgreSQL. The project is structured as a **monorepo** (pnpm + Turborepo) with separate frontend, API, and WebSocket services—a practical reference for building **scalable multi-service applications**.
+Scribbly is a full-stack collaborative drawing application demonstrating modern web architecture patterns. Multiple users join a shared canvas room, draw in real-time with sub-100ms latency, see each other's cursors, exchange messages, and have all activity persisted to PostgreSQL. The project is structured as a **monorepo** (pnpm + Turborepo) with separate frontend, API, and WebSocket services—a practical reference for building **scalable multi-service applications**.
 
 **What problem does it solve?**
 

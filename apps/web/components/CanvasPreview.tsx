@@ -101,7 +101,7 @@ export function CanvasPreview() {
       <div className="board-top">
         <div className="board-top-name">
           <BrandMark className="board-mini-mark" />
-          <strong>Scribly</strong>
+          <strong>Scribbly</strong>
           <span className="board-studio-label">MINI CANVAS</span>
         </div>
         <span className="board-local">Local preview</span>

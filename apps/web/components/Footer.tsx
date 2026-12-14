@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#60A5FA] to-[#3B82F6] text-white shadow-lg shadow-[#3B82F6]/30">
                   <PenTool size={16} strokeWidth={2.5} />
                 </div>
-                <span className="text-sm font-semibold text-stone-900">Scribly</span>
+                <span className="text-sm font-semibold text-stone-900">Scribbly</span>
               </div>
 
               <div className="max-w-xl">
@@ -80,7 +80,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="mt-8 flex flex-col gap-3 border-t border-slate-200 pt-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-            <p>&copy; {new Date().getFullYear()} Scribly. Built for real-time collaboration.</p>
+            <p>&copy; {new Date().getFullYear()} Scribbly. Built for real-time collaboration.</p>
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
               <span>Live sync active</span>

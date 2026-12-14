@@ -32,7 +32,7 @@ export const Header: React.FC = () => {
           <div className="w-10 h-10 bg-gradient-to-br from-[#60A5FA] via-[#3B82F6] to-[#60A5FA] text-white rounded-xl flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300 shadow-lg shadow-[#3B82F6]/30 group-hover:shadow-xl group-hover:shadow-[#3B82F6]/40">
             <PenTool size={20} strokeWidth={2.5} />
           </div>
-          <span className="text-2xl font-bold bg-gradient-to-r from-[#60A5FA] to-[#3B82F6] bg-clip-text text-transparent font-sans tracking-tight">Scribly</span>
+          <span className="text-2xl font-bold bg-gradient-to-r from-[#60A5FA] to-[#3B82F6] bg-clip-text text-transparent font-sans tracking-tight">Scribbly</span>
         </Link>
 
         {/* Desktop Nav */}

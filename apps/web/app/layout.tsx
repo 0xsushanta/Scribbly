@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { AgentBridge } from "@/components/AgentBridge";
 
 export const metadata: Metadata = {
-  title: "Scribly — A shared canvas for teams",
+  title: "Scribbly — A shared canvas for teams",
   description: "Sketch ideas and map them together in a shared room.",
 };
 

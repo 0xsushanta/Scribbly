@@ -20,7 +20,7 @@ const features: Feature[] = [
   },
   {
     title: "Warp Speed",
-    description: "Powered by WebGL. Scribly handles thousands of elements with butter-smooth 60fps performance.",
+    description: "Powered by WebGL. Scribbly handles thousands of elements with butter-smooth 60fps performance.",
     icon: Zap,
   },
   {

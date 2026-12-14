@@ -40,9 +40,9 @@ export default function Home() {
     <div className="site-shell" id="top">
       <header className="site-header">
         <div className="site-container header-inner">
-          <Link href="/" className="brand header-brand" aria-label="Scribly home">
+          <Link href="/" className="brand header-brand" aria-label="Scribbly home">
             <BrandMark />
-            Scribly
+            Scribbly
           </Link>
           <nav className="header-nav" aria-label="Main navigation">
             <div className="site-nav">
@@ -194,7 +194,7 @@ export default function Home() {
           </nav>
         </div>
         <div className="site-container footer-bottom">
-          <span>© Scribly</span>
+          <span>© Scribbly</span>
           <a href="#top">
             Back to top <ArrowUp size={14} aria-hidden="true" />
           </a>

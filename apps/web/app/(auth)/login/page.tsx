@@ -52,7 +52,7 @@ export default function LoginPage() {
       description="Sign in to create or join a room."
       footer={
         <>
-          New to Scribly? <Link href="/signup">Create an account</Link>
+          New to Scribbly? <Link href="/signup">Create an account</Link>
         </>
       }
     >

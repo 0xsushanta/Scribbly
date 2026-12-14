@@ -20,10 +20,10 @@ export function BrandMark({ className = "" }: { className?: string }) {
 
 export function Brand() {
   return (
-    <Link href="/" className="brand" aria-label="Scribly home">
+    <Link href="/" className="brand" aria-label="Scribbly home">
       <BrandMark />
       <span className="brand-wordmark">
-        Scribly<span className="brand-dot">.</span>
+        Scribbly<span className="brand-dot">.</span>
       </span>
     </Link>
   );

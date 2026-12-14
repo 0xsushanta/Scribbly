@@ -4,7 +4,7 @@ import { Testimonial } from '../types';
 
 const testimonials: Testimonial[] = [
   {
-    content: "Scribly has completely changed how we do remote architecture reviews. It's like having a whiteboard in the cloud.",
+    content: "Scribbly has completely changed how we do remote architecture reviews. It's like having a whiteboard in the cloud.",
     author: "Sarah Chen",
     role: "Staff Engineer @ TechFlow",
     avatar: "https://picsum.photos/100/100?random=10"

@@ -127,7 +127,7 @@ test("landing page gives a direct path to a canvas and a working mini canvas", a
   expect(screen.getByText("0 shapes · Local only")).toBeTruthy();
   await userEvent.click(screen.getByRole("button", { name: "Restore example" }));
   expect(screen.getByText("3 shapes · Local only")).toBeTruthy();
-  expect(screen.getAllByRole("link", { name: "Scribly home" })).toHaveLength(2);
+  expect(screen.getAllByRole("link", { name: "Scribbly home" })).toHaveLength(2);
   expect(
     screen.getByRole("navigation", { name: "Footer navigation" }),
   ).toBeTruthy();
