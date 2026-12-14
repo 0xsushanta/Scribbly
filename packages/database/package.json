@@ -1,8 +1,9 @@
 {
   "name": "@repo/database",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "./dist/index.js",
   "scripts": {
+    "build": "prisma generate && tsc -p tsconfig.json",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "devDependencies": {
@@ -10,8 +11,11 @@
     "@types/pg": "^8.16.0",
     "prisma": "^6.6.0"
   },
-  "exports":{
-    ".":"./src/index.ts"
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
   },
   "keywords": [],
   "author": "",

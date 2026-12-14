@@ -2,10 +2,12 @@ import dotenv from "dotenv";
 import path from "path";
 
 dotenv.config({
-  path: path.resolve(import.meta.dirname, "../.env"),
+  path: [
+    path.resolve(process.cwd(), ".env"),
+    path.resolve(__dirname, "../../../.env"),
+  ],
+  quiet: true,
 });
-
-console.log(process.env.JWT_SECRET);
 
 if (!process.env.JWT_SECRET) {
   throw new Error("JWT_SECRET is missing in environment variables");

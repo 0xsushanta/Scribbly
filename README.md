@@ -57,28 +57,13 @@ All packages and workspaces will be installed via pnpm workspaces.
 
 ### 3. Configure environment variables
 
-Create the following `.env` files in their respective directories:
+Copy the template to the repository root, then set your PostgreSQL credentials and a unique JWT secret:
 
-**`apps/api/.env`**
-```env
-PORT=3001
-DATABASE_URL=postgresql://user:password@localhost:5432/scribly
-JWT_SECRET=your-secret-key-min-32-chars-recommended
-CORS_ORIGIN=http://localhost:3000
+```bash
+cp .env.example .env
 ```
 
-**`apps/ws/.env`**
-```env
-WS_PORT=8080
-DATABASE_URL=postgresql://user:password@localhost:5432/scribly
-JWT_SECRET=your-secret-key-min-32-chars-recommended
-```
-
-**`apps/web/.env.local`**
-```env
-NEXT_PUBLIC_HTTP_BACKEND=http://localhost:3001
-NEXT_PUBLIC_WS_BACKEND=ws://localhost:8080
-```
+The API, WebSocket server, web app, and Prisma CLI read this root `.env`. The file is ignored by Git. Environment variables supplied by your shell take precedence.
 
 ### 4. Set up the database
 
@@ -108,7 +93,7 @@ pnpm --filter ws dev
 
 Open **http://localhost:3000** in your browser.
 
-Alternatively, use the root dev script if Turbo is configured:
+Alternatively, start all three services from the repository root:
 ```bash
 pnpm dev
 ```
