@@ -2,7 +2,8 @@
 
 import { TOKEN_KEY, getWsBackend } from "@/config";
 import { DrawTool, initDraw } from "@/draw";
-import { Circle, LogOut, Square } from "lucide-react";
+import { ArrowLeft, Circle, LogOut, Shapes, Square } from "lucide-react";
+import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -16,7 +17,8 @@ export function RoomCanvas({ roomId }: { roomId: string }) {
   const selectedToolRef = useRef<DrawTool>("rect");
 
   const [selectedTool, setSelectedTool] = useState<DrawTool>("rect");
-  const [connectionState, setConnectionState] = useState<ConnectionState>("connecting");
+  const [connectionState, setConnectionState] =
+    useState<ConnectionState>("connecting");
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -57,7 +59,12 @@ export function RoomCanvas({ roomId }: { roomId: string }) {
         return;
       }
 
-      drawCleanup = await initDraw(canvasRef.current, roomId, socket, () => selectedToolRef.current);
+      drawCleanup = await initDraw(
+        canvasRef.current,
+        roomId,
+        socket,
+        () => selectedToolRef.current,
+      );
     });
 
     socket.addEventListener("error", () => {
@@ -70,7 +77,11 @@ export function RoomCanvas({ roomId }: { roomId: string }) {
         return;
       }
       setConnectionState("error");
-      setError(hasConnected ? "Realtime connection closed." : "Unable to connect to realtime server.");
+      setError(
+        hasConnected
+          ? "Realtime connection closed."
+          : "Unable to connect to realtime server.",
+      );
     });
 
     return () => {
@@ -90,69 +101,77 @@ export function RoomCanvas({ roomId }: { roomId: string }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#020617] text-white">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-4 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-3">
-          <Link href="/canvas" className="text-sm text-slate-300 hover:text-white">
-            Back to rooms
+    <main className="canvas-page">
+      <header className="canvas-header">
+        <div className="canvas-header-left">
+          <Link href="/canvas" className="canvas-back">
+            <ArrowLeft size={17} aria-hidden="true" />
+            <span>Rooms</span>
           </Link>
-          <span className="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-200">
-            Room #{roomId}
+          <span className="canvas-divider" />
+          <span className="canvas-room-icon">
+            <Shapes size={18} aria-hidden="true" />
           </span>
-          <span
-            className={`rounded-full px-3 py-1 text-xs ${
-              connectionState === "connected"
-                ? "bg-emerald-500/20 text-emerald-300"
-                : connectionState === "connecting"
-                  ? "bg-amber-500/20 text-amber-300"
-                  : "bg-rose-500/20 text-rose-300"
-            }`}
-          >
-            {connectionState}
-          </span>
+          <div className="canvas-heading">
+            <strong>Room {roomId}</strong>
+            <span>Shared canvas</span>
+          </div>
         </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition ${
-              selectedTool === "rect"
-                ? "bg-white text-slate-900"
-                : "bg-slate-800 text-slate-200 hover:bg-slate-700"
-            }`}
-            onClick={() => setSelectedTool("rect")}
+        <div className="canvas-header-right">
+          <span
+            className={`connection-pill connection-pill--${connectionState}`}
+            role="status"
           >
-            <Square size={16} />
-            Rectangle
-          </button>
-          <button
-            type="button"
-            className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition ${
-              selectedTool === "circle"
-                ? "bg-white text-slate-900"
-                : "bg-slate-800 text-slate-200 hover:bg-slate-700"
-            }`}
-            onClick={() => setSelectedTool("circle")}
-          >
-            <Circle size={16} />
-            Circle
-          </button>
-          <Button variant="outline" className="border-slate-600 text-slate-100" onClick={handleLogout}>
-            <LogOut size={16} className="mr-2" />
-            Logout
+            <span className="connection-dot" />
+            {connectionState === "connected"
+              ? "Live"
+              : connectionState === "connecting"
+                ? "Connecting"
+                : "Offline"}
+          </span>
+          <Button variant="ghost" size="sm" onClick={handleLogout}>
+            <LogOut size={16} aria-hidden="true" />
+            <span>Log out</span>
           </Button>
         </div>
-      </div>
-
-      {error ? (
-        <div className="mx-auto w-full max-w-7xl px-4 pb-2 text-sm text-rose-300">{error}</div>
-      ) : null}
-
-      <div className="mx-auto w-full max-w-7xl px-4 pb-6">
-        <div className="h-[calc(100vh-140px)] overflow-hidden rounded-2xl border border-slate-700 bg-black shadow-2xl">
-          <canvas ref={canvasRef} className="h-full w-full cursor-crosshair" />
+      </header>
+      {error && (
+        <div className="canvas-error" role="alert">
+          {error}
+        </div>
+      )}
+      <div className="canvas-stage">
+        <div className="canvas-board">
+          <canvas
+            ref={canvasRef}
+            className="canvas-surface"
+            aria-label={`Drawing area for room ${roomId}`}
+          />
+        </div>
+        <div className="canvas-toolbar-wrap">
+          <span className="canvas-toolbar-label">TOOLS</span>
+          <ToggleGroup
+            value={[selectedTool]}
+            onValueChange={(value) => {
+              if (value[0] === "rect" || value[0] === "circle")
+                setSelectedTool(value[0]);
+            }}
+            deselectable={false}
+            aria-label="Drawing tools"
+            className="canvas-toolbar"
+          >
+            <Toggle value="rect" aria-label="Rectangle tool">
+              <Square size={18} aria-hidden="true" />
+              <span>Rectangle</span>
+            </Toggle>
+            <Toggle value="circle" aria-label="Circle tool">
+              <Circle size={18} aria-hidden="true" />
+              <span>Circle</span>
+            </Toggle>
+          </ToggleGroup>
+          <span className="canvas-toolbar-hint">Drag to draw</span>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

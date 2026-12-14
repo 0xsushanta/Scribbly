@@ -1,9 +1,12 @@
 "use client";
 
 import { Button } from "@/components/Button";
+import { Brand } from "@/components/Brand";
 import { TOKEN_KEY, getApiBackend } from "@/config";
+import { Field, FieldLabel } from "@ui-sdk/react/field";
+import { Input } from "@ui-sdk/react/input";
 import axios from "axios";
-import { ArrowLeft, LogOut, Plus, Waypoints } from "lucide-react";
+import { ArrowLeft, ArrowRight, LogIn, LogOut, Plus } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
@@ -16,36 +19,24 @@ export default function CanvasLobbyPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const token = window.localStorage.getItem(TOKEN_KEY);
-    if (!token) {
-      router.replace("/login");
-    }
+    if (!window.localStorage.getItem(TOKEN_KEY)) router.replace("/login");
   }, [router]);
 
   const createRoom = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
     setIsCreating(true);
-
     try {
       const token = window.localStorage.getItem(TOKEN_KEY);
       if (!token) {
         router.replace("/login");
         return;
       }
-
       const response = await axios.post(
         `${getApiBackend()}/room`,
-        {
-          name: roomName.trim() || `room-${Date.now()}`,
-        },
-        {
-          headers: {
-            Authorization: token,
-          },
-        },
+        { name: roomName.trim() || `room-${Date.now()}` },
+        { headers: { Authorization: token } },
       );
-
       router.push(`/canvas/${response.data.id}`);
     } catch (err) {
       setError(readErrorMessage(err));
@@ -57,13 +48,11 @@ export default function CanvasLobbyPage() {
   const joinRoom = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
-
     const normalizedRoomId = joinRoomId.trim();
     if (!/^\d+$/.test(normalizedRoomId)) {
-      setError("Room ID must be a number.");
+      setError("Enter a numeric room ID.");
       return;
     }
-
     router.push(`/canvas/${normalizedRoomId}`);
   };
 
@@ -73,81 +62,101 @@ export default function CanvasLobbyPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#DBEAFE]/30 via-white to-[#60A5FA]/20 px-4 py-10">
-      <div className="w-full max-w-3xl space-y-6 rounded-3xl border border-[#3B82F6]/20 bg-white/90 p-8 shadow-2xl backdrop-blur-xl">
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-slate-900">Canvas Workspace</h1>
-            <p className="text-sm text-slate-600">Create a room or join an existing one.</p>
-          </div>
-          <div className="flex gap-2">
-            <Link href="/" className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">
-              <ArrowLeft size={16} />
-              Home
+    <main className="workspace-page">
+      <header className="workspace-header">
+        <div className="workspace-wrap workspace-header-inner">
+          <Brand />
+          <div className="workspace-header-actions">
+            <Link href="/" className="workspace-back">
+              <ArrowLeft size={17} aria-hidden="true" /> Home
             </Link>
-            <Button variant="outline" className="border-slate-300 text-slate-700" onClick={logout}>
-              <LogOut size={16} className="mr-2" />
-              Logout
+            <Button variant="ghost" size="sm" onClick={logout}>
+              <LogOut size={16} aria-hidden="true" /> Log out
             </Button>
           </div>
         </div>
-
-        <div className="grid gap-6 md:grid-cols-2">
-          <form onSubmit={createRoom} className="space-y-4 rounded-2xl border border-[#3B82F6]/20 p-5">
-            <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
-              <Plus size={18} />
-              Create Room
-            </h2>
-            <input
-              type="text"
-              placeholder="Optional room name"
-              value={roomName}
-              onChange={(event) => setRoomName(event.target.value)}
-              className="w-full rounded-xl border-2 border-slate-200 px-4 py-3 outline-none transition focus:border-[#3B82F6]"
-            />
-            <Button type="submit" className="w-full justify-center" disabled={isCreating}>
-              {isCreating ? "Creating..." : "Create and open"}
+      </header>
+      <div className="workspace-wrap workspace-main">
+        <div className="workspace-intro">
+          <p className="eyebrow">YOUR WORKSPACE</p>
+          <h1>
+            What will you <em>sketch today?</em>
+          </h1>
+          <p>Create a room or open one with its ID.</p>
+        </div>
+        <div className="workspace-cards">
+          <form
+            onSubmit={createRoom}
+            className="workspace-card workspace-card--primary"
+          >
+            <div className="workspace-card-icon">
+              <Plus size={23} aria-hidden="true" />
+            </div>
+            <div>
+              <p className="workspace-card-kicker">START FRESH</p>
+              <h2>Create a room</h2>
+              <p>Name the room, then share its ID with your team.</p>
+            </div>
+            <Field name="roomName">
+              <FieldLabel>Room name</FieldLabel>
+              <Input
+                value={roomName}
+                onValueChange={setRoomName}
+                placeholder="e.g. Product brainstorm"
+                autoComplete="off"
+              />
+            </Field>
+            <Button type="submit" disabled={isCreating}>
+              {isCreating ? "Creating room…" : "Create room"}
+              <ArrowRight size={17} aria-hidden="true" />
             </Button>
           </form>
-
-          <form onSubmit={joinRoom} className="space-y-4 rounded-2xl border border-[#3B82F6]/20 p-5">
-            <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
-              <Waypoints size={18} />
-              Join Room
-            </h2>
-            <input
-              type="text"
-              placeholder="Enter room ID"
-              value={joinRoomId}
-              onChange={(event) => setJoinRoomId(event.target.value)}
-              className="w-full rounded-xl border-2 border-slate-200 px-4 py-3 outline-none transition focus:border-[#3B82F6]"
-            />
-            <Button type="submit" variant="secondary" className="w-full justify-center">
+          <form onSubmit={joinRoom} className="workspace-card">
+            <div className="workspace-card-icon">
+              <LogIn size={23} aria-hidden="true" />
+            </div>
+            <div>
+              <p className="workspace-card-kicker">JUMP BACK IN</p>
+              <h2>Join a room</h2>
+              <p>Enter a room ID to open its shared canvas.</p>
+            </div>
+            <Field name="roomId">
+              <FieldLabel>Room ID</FieldLabel>
+              <Input
+                value={joinRoomId}
+                onValueChange={setJoinRoomId}
+                inputMode="numeric"
+                pattern="[0-9]+"
+                placeholder="e.g. 2048"
+                required
+              />
+            </Field>
+            <Button type="submit" variant="outline">
               Open room
+              <ArrowRight size={17} aria-hidden="true" />
             </Button>
           </form>
         </div>
-
-        {error ? (
-          <p className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</p>
-        ) : null}
+        {error && (
+          <p className="workspace-error" role="alert">
+            {error}
+          </p>
+        )}
       </div>
-    </div>
+    </main>
   );
 }
 
 function readErrorMessage(error: unknown): string {
-  if (axios.isAxiosError(error)) {
+  if (axios.isAxiosError(error))
     return (
-      (error.response?.data as { msg?: string; message?: string } | undefined)?.msg ??
-      (error.response?.data as { msg?: string; message?: string } | undefined)?.message ??
+      (error.response?.data as { msg?: string; message?: string } | undefined)
+        ?.msg ??
+      (error.response?.data as { msg?: string; message?: string } | undefined)
+        ?.message ??
       error.message
     );
-  }
-
-  if (error instanceof Error) {
-    return error.message;
-  }
-
-  return "Something went wrong. Please try again.";
+  return error instanceof Error
+    ? error.message
+    : "Unable to create the room. Check your connection and try again.";
 }
