@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Brand, BrandMark } from "@/components/Brand";
+import { Brand } from "@/components/Brand";
 import { CanvasPreview } from "@/components/CanvasPreview";
+import { SiteHeader } from "@/components/SiteHeader";
 import {
   ArrowRight,
   ArrowUp,
@@ -38,28 +39,7 @@ const capabilities = [
 export default function Home() {
   return (
     <div className="site-shell" id="top">
-      <header className="site-header">
-        <div className="site-container header-inner">
-          <Link href="/" className="brand header-brand" aria-label="Scribbly home">
-            <BrandMark />
-            Scribbly
-          </Link>
-          <nav className="header-nav" aria-label="Main navigation">
-            <div className="site-nav">
-              <a href="#product">Product</a>
-              <a href="#how-it-works">How it works</a>
-            </div>
-            <div className="header-actions">
-              <Link className="text-link" href="/login">
-                Log in
-              </Link>
-              <Link className="pill-link pill-link--accent" href="/signup">
-                Get started <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
       <main>
         <section className="hero-section">
           <div className="site-container hero-inner">

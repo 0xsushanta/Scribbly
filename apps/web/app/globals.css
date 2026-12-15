@@ -171,6 +171,9 @@ input {
   font-size: 1.2rem;
   letter-spacing: -0.045em;
 }
+.header-menu-button {
+  display: none;
+}
 .header-nav {
   display: flex;
   flex: 1;
@@ -754,38 +757,77 @@ input {
     height: 380px;
   }
 }
-@media (max-width: 650px) {
+@media (max-width: 760px) {
   html {
-    scroll-padding-block-start: 190px;
-  }
-  .site-container {
-    width: min(100% - 32px, 1110px);
+    scroll-padding-block-start: 96px;
   }
   .header-inner {
-    min-height: 0;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 14px;
-    border-radius: 28px;
-  }
-  .header-nav {
-    flex-basis: 100%;
+    min-height: 64px;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 10px;
+    gap: 0;
+    padding: 10px 12px 10px 16px;
+    border-radius: 24px;
+  }
+  .header-menu-button {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid #e1e2e5;
+    border-radius: 14px;
+    background: #f0f1f3;
+    color: #171719;
+    cursor: pointer;
+  }
+  .header-nav {
+    display: none;
+    flex-basis: 100%;
+    min-width: 0;
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e1e2e5;
+  }
+  .header-nav[data-open="true"] {
+    display: flex;
   }
   .site-nav {
-    margin-inline: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    margin: 0;
+    padding: 4px;
+    border-radius: 16px;
   }
   .site-nav a {
-    padding-inline: 12px;
+    min-height: 44px;
+    padding-inline: 14px;
+    border-radius: 12px;
   }
   .header-actions {
-    gap: 14px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .header-actions .text-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding-inline: 18px;
   }
   .header-actions .pill-link {
-    min-height: 38px;
-    padding-inline: 13px;
+    min-height: 44px;
+  }
+}
+@media (max-width: 650px) {
+  .site-container {
+    width: min(100% - 32px, 1110px);
   }
   .hero-section {
     padding: 75px 0 65px;
@@ -846,13 +888,6 @@ input {
   }
 }
 @media (max-width: 370px) {
-  .header-nav {
-    justify-content: center;
-  }
-  .header-actions {
-    justify-content: center;
-    width: 100%;
-  }
   .hero-inner h1 {
     width: 100%;
     overflow-wrap: anywhere;
